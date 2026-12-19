@@ -1,14 +1,66 @@
 {
   "username": "Sunkara-saivardhan",
   "name": "SAI",
-  "role": "Building with machine learning, APIs and LLMs",
-  "about": ["Exploring semantic search and LLM tools", "Building machine learning projects and APIs", "Sharing projects and experiments on GitHub"],
-  "stack": ["Python", "FastAPI", "TensorFlow", "Keras", "PostgreSQL", "Git", "Jupyter", "GitHub"],
-  "projects": [
-    {"name":"Product semantic search", "repo":"product-semantic-search", "description":"Semantic product search with embeddings and ChromaDB.", "language":"Python", "tags":"Embeddings · Search"},
-    {"name":"Weather API assistant", "repo":"Weather-API-Tool-Calling-Assistant", "description":"An LLM tool-calling assistant for real-time weather.", "language":"Python", "tags":"LLMs · APIs"},
-    {"name":"Hospital management", "repo":"hospital-patient-management-system", "description":"Patient records and appointments with FastAPI.", "language":"Python", "tags":"FastAPI · PostgreSQL"},
-    {"name":"Airline satisfaction", "repo":"ANN-Airline-Passenger-Satisfaction-Prediction", "description":"Predict passenger satisfaction with a neural network.", "language":"Jupyter Notebook", "tags":"TensorFlow · ML"}
+  "role": "Aspiring AI / ML Engineer",
+  "about": [
+    "Seeking entry-level AI / ML engineering roles",
+    "Building with Python, LLMs and FastAPI",
+    "Learning RAG, LangChain and vector search",
+    "Built a 1D-CNN stress detection classifier",
+    "B.Tech in Computer Science (AI & Data Science)"
   ],
-  "links": [{"label":"GitHub", "url":"https://github.com/Sunkara-saivardhan"}]
+  "stack": [
+    "Python",
+    "FastAPI",
+    "TensorFlow",
+    "Keras",
+    "LangChain",
+    "Git",
+    "Jupyter",
+    "GitHub"
+  ],
+  "projects": [
+    {
+      "name": "Product semantic search",
+      "repo": "product-semantic-search",
+      "description": "Semantic product search with embeddings and ChromaDB.",
+      "language": "Python",
+      "tags": "Embeddings · Search"
+    },
+    {
+      "name": "Weather API assistant",
+      "repo": "Weather-API-Tool-Calling-Assistant",
+      "description": "An LLM tool-calling assistant for real-time weather.",
+      "language": "Python",
+      "tags": "LLMs · APIs"
+    },
+    {
+      "name": "Hospital management",
+      "repo": "hospital-patient-management-system",
+      "description": "Patient records and appointments with FastAPI.",
+      "language": "Python",
+      "tags": "FastAPI · PostgreSQL"
+    },
+    {
+      "name": "Airline satisfaction",
+      "repo": "ANN-Airline-Passenger-Satisfaction-Prediction",
+      "description": "Predict passenger satisfaction with a neural network.",
+      "language": "Jupyter Notebook",
+      "tags": "TensorFlow · ML"
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Sunkara-saivardhan"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/saivardhan-sunkara-2a368a294"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/Saivardhan777/"
+    }
+  ]
 }

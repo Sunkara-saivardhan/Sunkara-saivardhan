@@ -15,7 +15,7 @@
 
 <a href="https://github.com/Sunkara-saivardhan/product-semantic-search"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img alt="Product semantic search" src="profile/cards/project-1-light.svg" width="49%"></picture></a> <a href="https://github.com/Sunkara-saivardhan/Weather-API-Tool-Calling-Assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img alt="Weather API assistant" src="profile/cards/project-2-light.svg" width="49%"></picture></a> <a href="https://github.com/Sunkara-saivardhan/hospital-patient-management-system"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img alt="Hospital management" src="profile/cards/project-3-light.svg" width="49%"></picture></a> <a href="https://github.com/Sunkara-saivardhan/ANN-Airline-Passenger-Satisfaction-Prediction"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img alt="Airline satisfaction" src="profile/cards/project-4-light.svg" width="49%"></picture></a>
 
-[GitHub](https://github.com/Sunkara-saivardhan)
+[GitHub](https://github.com/Sunkara-saivardhan) · [LinkedIn](https://www.linkedin.com/in/saivardhan-sunkara-2a368a294) · [LeetCode](https://leetcode.com/u/Saivardhan777/)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img alt="Everything up-to-date" src="profile/cards/footer-light.svg" width="100%"></picture>
 
