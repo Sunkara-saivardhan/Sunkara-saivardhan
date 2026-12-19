@@ -19,7 +19,19 @@ function about(p){let o=title('git log --graph');config.about.forEach((s,i)=>{le
 const iconNames={Python:'siPython',FastAPI:'siFastapi',TensorFlow:'siTensorflow',Keras:'siKeras',PostgreSQL:'siPostgresql',Git:'siGit',Jupyter:'siJupyter',GitHub:'siGithub'};
 function stack(p){let o=title('Stack');config.stack.slice(0,16).forEach((s,i)=>{let x=38+(i%8)*150,y=84+Math.floor(i/8)*132;let icon=icons[iconNames[s]];o+=rect(x,y,132,110,p.squares[0],'pop',i*.1);if(icon)o+=`<path d="${icon.path}" transform="translate(${x+48} ${y+17}) scale(1.5)" fill="${p.squares[4]}"/>`;o+=label(x+66,y+91,s,13,'text','text-anchor="middle"')});return o}
 function stats(p){let o=title('This year')+sample();Object.entries(data.stats).forEach(([k,v],i)=>{let height=Math.max(1,Math.round(Math.log10(v+1)*3));for(let j=0;j<height;j++)o+=rect(45+i*112,340-j*23,76,17,p.squares[Math.min(4,1+Math.floor(j/3))],'pop',i*.12+j*.04);o+=label(83+i*112,315-height*23,String(v),21,'text','text-anchor="middle"')+label(83+i*112,385,k.toUpperCase(),11,'muted','text-anchor="middle"')});return o}
-function langs(p){let list=Object.entries(data.languages).sort((a,b)=>b[1].size-a[1].size).slice(0,5),sum=list.reduce((s,[,v])=>s+v.size,0),used=0;let amounts=list.map(([,v],i)=>i===list.length-1?100-used:(used+=Math.round(v.size/sum),Math.round(v.size/sum)));let o=title('Languages')+sample();for(let i=0;i<100;i++){let total=0,k=amounts.findIndex(n=>(total+=n)>i);o+=rect(38+(i%10)*27,105+Math.floor(i/10)*27,21,21,p.squares[k<0?0:Math.min(4,k+1)],'pop',i*.018)}list.forEach(([n],i)=>{o+=rect(355,120+i*43,14,14,p.squares[Math.min(4,i+1)])+label(380,133+i*43,`${n} ${amounts[i]}%`,15)});return o}
+function langs(p){
+  const all=Object.entries(data.languages).sort((a,b)=>b[1].size-a[1].size);
+  const list=all.length>5?[...all.slice(0,4),['Other',{size:all.slice(4).reduce((n,[,v])=>n+v.size,0)}]]:all;
+  const sum=list.reduce((n,[,v])=>n+v.size,0);
+  const shares=list.map(([,v])=>sum?100*v.size/sum:0);
+  const amounts=shares.map(Math.floor);
+  let remaining=100-amounts.reduce((n,v)=>n+v,0);
+  if(sum)for(const i of shares.map((v,i)=>i).sort((a,b)=>(shares[b]-amounts[b])-(shares[a]-amounts[a]))) {if(remaining--<=0)break; amounts[i]++}
+  let o=title('Languages')+sample();
+  for(let i=0;i<100;i++){let total=0,k=amounts.findIndex(n=>(total+=n)>i);o+=rect(38+(i%10)*27,105+Math.floor(i/10)*27,21,21,p.squares[k<0?0:Math.min(4,k+1)],'pop',i*.018)}
+  list.forEach(([n],i)=>{o+=rect(355,120+i*43,14,14,p.squares[Math.min(4,i+1)])+label(380,133+i*43,`${n} ${amounts[i]===0&&shares[i]>0?'<1':amounts[i]}%`,15)});
+  return o;
+}
 function streak(p){let o=title('Contribution calendar')+sample();let days=data.days.slice(-371);days.forEach((d,i)=>{let n=d.contributionCount===0?0:d.contributionLevel==='FIRST_QUARTILE'?1:d.contributionLevel==='SECOND_QUARTILE'?2:d.contributionLevel==='THIRD_QUARTILE'?3:4;o+=rect(38+Math.floor(i/7)*14,110+(i%7)*14,11,11,p.squares[n],'pop',i*.003)});o+=label(820,130,`${data.total} contributions`,22)+label(820,175,`${data.current} day current streak`,18,'muted')+label(820,215,`${data.longest} day longest streak`,18,'muted');if(data.longestDates?.length)o+=label(820,250,data.longestDates.join(' → '),13,'muted');return o}
 function project(p,item){return title('Featured project')+label(38,112,item.name,24)+label(38,165,item.description,15,'muted')+rect(38,205,12,12,p.squares[4])+label(60,216,item.language+'  /  '+item.tags,13,'muted')}
 function footer(p){let o=title('Terminal')+label(38,110,'$ git push origin main',22);for(let i=0;i<44;i++)o+=rect(38+i*23,145,17,17,p.squares[3],'pop',i*.03);return o+label(38,211,'Everything up-to-date',17,'muted')}
